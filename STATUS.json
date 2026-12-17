@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "app": "Tend",
+  "recorded_date": "2026-12-17",
+  "stage": "ready_for_planning",
+  "active_version": null,
+  "installed_version": null,
+  "installed_evidence": null,
+  "published_version": null,
+  "objective": "Review and approve the proposed Tend 0.1.0 focus and break timer MVP",
+  "next_action": "Open Tend — 0.1.0 development chat, review the private MVP and acceptance checks, confirm scope/architecture/license, then implement only if explicitly approved",
+  "owner_action": "Approve 0.1.0 scope and acceptance criteria",
+  "candidate_run_id": null,
+  "proposed": true,
+  "approved_scope": null
+}
