@@ -1,7 +1,14 @@
 # Tend
+A standalone Windows 11 focus and break timer widget by Useful Quiet.
 
-Tend is a planned standalone Windows 11 desktop focus and break timer from Useful Quiet. It aims to offer configurable focus and break intervals, optional task labeling, tray access and local preferences without a required account or cloud service.
+- 25-minute Focus and 5-minute Break defaults; configure 1–180 minutes.
+- Start, pause, resume or reset; start the next phase explicitly.
+- Optional task label, quiet opt-in notifications and startup.
+- Local preferences; no account, telemetry or cloud synchronization.
+- Hide/show from the system tray; use Quit to end a session.
 
-**Status:** Framework onboarding; first release 0.1.0 is proposed, not released. No executable or installer is available yet.
-
-See [PROJECT.md](PROJECT.md), [ROADMAP.md](ROADMAP.md) and [CHANGELOG.md](CHANGELOG.md) for current project records. License and implementation details will be confirmed before development; no third-party code has been incorporated during onboarding.
+## Install
+Unzip the versioned package and run Tend.exe to install for your Windows account. No administrator privileges required. Use Windows Settings > Apps to uninstall; local preferences are retained. The binary is unsigned; check the official GitHub release and digest before installing.
+## Build
+Run build.ps1 in Windows PowerShell; test-timer.ps1 and test-updater.ps1 exercise regression checks.
+See LICENSE and NOTICE.md for attribution.

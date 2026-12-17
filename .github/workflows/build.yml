@@ -1,0 +1,80 @@
+name: Build Tend
+on:
+  push:
+    branches: [main]
+    paths: ['.github/release-request.txt']
+permissions:
+  contents: read
+concurrency:
+  group: tend-candidate
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Release infrastructure checks
+        shell: pwsh
+        run: python .github/test-release.py
+      - name: Compile Tend
+        shell: powershell
+        run: .\build.ps1
+      - name: Updater regression checks
+        shell: powershell
+        run: .\test-updater.ps1
+      - name: Timer and preferences regression checks
+        shell: powershell
+        run: .\test-timer.ps1
+      - name: Verify executable and package
+        id: package
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = [Reflection.AssemblyName]::GetAssemblyName((Resolve-Path Tend.exe).Path).Version.ToString(3)
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$v") { throw 'Tag version mismatch' }
+          if ($env:GITHUB_EVENT_NAME -eq 'push' -and $env:GITHUB_REF_TYPE -eq 'branch' -and (Get-Content .github/release-request.txt -Raw).Trim() -ne $v) { throw 'Release request version mismatch' }
+          Set-Content -Path SOURCE-COMMIT.txt -Value $env:GITHUB_SHA -Encoding ASCII
+          Compress-Archive -Path Tend.exe,README.md,LICENSE,LICENSE-Cubby.txt,NOTICE.md,SOURCE-COMMIT.txt -DestinationPath "Tend-$v.zip"
+          "version=$v" >> $env:GITHUB_OUTPUT
+      - name: Verify actual candidate package
+        shell: pwsh
+        run: python .github/verify-package.py '${{ steps.package.outputs.version }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tend-${{ steps.package.outputs.version }}-Windows
+          path: |
+            Tend.exe
+            README.md
+            LICENSE
+            LICENSE-Cubby.txt
+            NOTICE.md
+            SOURCE-COMMIT.txt
+          if-no-files-found: error
+      - name: Upload candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tend-${{ steps.package.outputs.version }}-release-package
+          path: Tend-*.zip
+          if-no-files-found: error
+    outputs:
+      version: ${{steps.package.outputs.version}}
+  reserve-tag:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reserve candidate version tag without publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: python3 .github/reserve-tag.py
+

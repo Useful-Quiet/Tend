@@ -1,11 +1,5 @@
-bin/
-obj/
-dist/
-.vs/
-*.user
-*.suo
 *.exe
-*.pdb
+*.ico
 *.zip
 __pycache__/
-*.pyc
+SOURCE-COMMIT.txt

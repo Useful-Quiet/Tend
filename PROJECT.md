@@ -5,3 +5,6 @@ Owner explicitly approved the proposed MVP, acceptance criteria, C# WinForms/.NE
 
 ## Next action
 Implement and validate app, tests and release workflow following [release plan](docs/release-plan.md). Record candidate evidence and seek installed-app acceptance plus publication approval before promotion.
+
+## Implementation checkpoint
+Initial source, tests, installer, updater and release workflows prepared. Local Python release tests passed (14); Python scripts compile. Windows compile and application regression results pending candidate run, as no Windows compiler available in execution environment. No installed evidence or publication. Confirm source before explicit candidate trigger; freeze main through tag reservation.
