@@ -2,15 +2,21 @@
   "schema_version": 1,
   "app": "Tend",
   "recorded_date": "2026-12-17",
-  "stage": "ready_for_planning",
-  "active_version": null,
+  "stage": "developing",
+  "active_version": "0.1.0",
   "installed_version": null,
   "installed_evidence": null,
   "published_version": null,
   "objective": "Review and approve the proposed Tend 0.1.0 focus and break timer MVP",
-  "next_action": "Await explicit approval of the reviewed 0.1.0 MVP, acceptance criteria, C# WinForms/.NET Framework architecture and MIT licensing proposal; then record approval and implement.",
-  "owner_action": "Approve 0.1.0 scope, acceptance criteria, architecture and licensing",
+  "next_action": "Implement and validate application and candidate workflow; publication not authorized.",
+  "owner_action": null,
   "candidate_run_id": null,
-  "proposed": true,
-  "approved_scope": null
+  "proposed": false,
+  "approved_scope": {
+    "version": "0.1.0",
+    "summary": "Standalone focus and break timer MVP; C# WinForms/.NET Framework, MIT with applicable attribution and infrastructure reuse.",
+    "scope_ref": "https://github.com/Useful-Quiet/Standards/blob/main/products/Focus-MVP.md",
+    "acceptance_ref": "https://github.com/Useful-Quiet/Standards/blob/main/products/Focus-MVP.md#proposed-acceptance-checks",
+    "approval_evidence": "2026-12-17 Central: owner explicitly approved MVP scope, acceptance criteria, architecture, MIT licensing and infrastructure reuse through candidate preparation."
+  }
 }
