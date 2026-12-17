@@ -8,8 +8,8 @@
   "installed_evidence": null,
   "published_version": null,
   "objective": "Review and approve the proposed Tend 0.1.0 focus and break timer MVP",
-  "next_action": "Open Tend — 0.1.0 development chat, review the private MVP and acceptance checks, confirm scope/architecture/license, then implement only if explicitly approved",
-  "owner_action": "Approve 0.1.0 scope and acceptance criteria",
+  "next_action": "Await explicit approval of the reviewed 0.1.0 MVP, acceptance criteria, C# WinForms/.NET Framework architecture and MIT licensing proposal; then record approval and implement.",
+  "owner_action": "Approve 0.1.0 scope, acceptance criteria, architecture and licensing",
   "candidate_run_id": null,
   "proposed": true,
   "approved_scope": null
