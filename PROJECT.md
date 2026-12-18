@@ -1,6 +1,6 @@
 # Tend — current project context
 
-## 0.1.0 — accepted pending publication (2026-12-17 Central)
+## 0.1.0 — publication requested (2026-12-17 Central)
 Owner explicitly approved the MVP, acceptance criteria, C# WinForms/.NET Framework architecture, MIT license and appropriate reuse through candidate preparation. Owner explicitly authorized publication of the tested 0.1.0 candidate with documented visual exceptions on 2026-12-17 Central. See [private MVP and acceptance criteria](https://github.com/Useful-Quiet/Standards/blob/main/products/Focus-MVP.md). Scope: standalone one focus/break timer, local preferences, quiet opt-in notifications, tray/startup and secure per-user installer/updater. No account, telemetry, history, automatic cycling or integrations. Application and release scripts are implemented; original contributions MIT, applicable Tempo/Cubby attribution packaged.
 
 ## Verified candidate
@@ -14,4 +14,4 @@ Owner explicitly approved the MVP, acceptance criteria, C# WinForms/.NET Framewo
 Owner reports checks 1–8 and 10 passed; check 9 did not pass because Tend's visual appearance does not match Tempo. Owner also reported irregularities with the top buttons and indicated both concerns can be deferred. Do not infer keyboard/scaling subchecks independently or treat the exception as a passing check. Track visual alignment and top controls in [issue #1](https://github.com/Useful-Quiet/Tend/issues/1); deferred work, not approved scope.
 
 ## Next action
-Owner explicitly approved publication with the documented exception. Correct a publication-only script typo (`tempfile.TendraryDirectory` → `tempfile.TemporaryDirectory`); validate the repair before the explicit promotion request. Accepted application bytes and tag remain unchanged. Never rebuild accepted bytes. Follow [release plan](docs/release-plan.md) and shared promotion requirements.
+Owner explicitly approved publication with the documented exception. Publication-only temporary-directory typo corrected; isolated mock promotion smoke checks passed (valid exact bytes, reject mismatched digest, reject missing acceptance). Explicit promotion request submitted. Accepted application bytes and tag remain unchanged. Never rebuild accepted bytes. Follow [release plan](docs/release-plan.md) and shared promotion requirements.

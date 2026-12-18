@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "source_sha": "a4210e076014e17f108383d67a9a8cee54593a6e",
+  "run_id": 49994909387,
+  "artifact_id": 17088822103,
+  "artifact_digest": "sha256:c0118d7093d9d43753a1b1a465641d89c408d4046eaad7459ddf9b4b68874f58",
+  "package_digest": "sha256:23b8b041d51bbab3a17e6fb93034d5da4bd7433b52fd0387964693fd545cbf29",
+  "repository_id": 1500259609,
+  "workflow_id": 457551866,
+  "accepted": true,
+  "accepted_by": "David Lee — 2026-12-17 Central; installed acceptance with documented visual exception and explicit publication approval",
+  "notes": "## First stable release\n- Standalone Windows 11 focus and break timer with configurable intervals, explicit phase changes, pause/resume/reset, and optional task label.\n- Quiet opt-in completion notifications, local preferences, movable widget and tray controls, optional Windows startup, per-user installer and verified update checks.\n- MIT licensed, with applicable upstream notices. No accounts or telemetry.\n\n## Known issues\n- Visual alignment with Tempo and irregularities in the top buttons are deferred to a later refinement release ([#1](https://github.com/Useful-Quiet/Tend/issues/1)).\n- Unsigned executable; Windows may display a security warning. Real newer-version automatic upgrade will be validated in a later release.\n\n74 automated checks passed; owner accepted the installed candidate with the documented visual exception. This release uses the exact tested package without rebuilding."
+}
