@@ -2,15 +2,21 @@
   "schema_version": 1,
   "app": "Tend",
   "recorded_date": "2026-12-17",
-  "stage": "ready_for_planning",
-  "active_version": null,
+  "stage": "developing",
+  "active_version": "0.1.1",
   "installed_version": "0.1.0",
   "installed_evidence": "2026-12-17 Central: owner reported installed checks 1–8 and 10 passed; check 9 appearance mismatch and top-button irregularities deferred. Owner explicitly accepted exact 0.1.0 candidate with these exceptions and approved publication.",
   "published_version": "0.1.0",
-  "objective": "Review proposed 0.1.1 visual refinement scope",
-  "next_action": "Optional same-version update check now that 0.1.0 is stable; propose 0.1.1 appearance and top-control refinements from issue #1, with real newer-version upgrade validation. No next scope approved.",
-  "owner_action": "Approve or revise proposed 0.1.1 scope in next release cycle.",
+  "objective": "Visual refinement and top-control reliability",
+  "next_action": "Implement approved visual scope, validate and prepare candidate",
+  "owner_action": null,
   "candidate_run_id": null,
-  "proposed": true,
-  "approved_scope": null
+  "proposed": false,
+  "approved_scope": {
+    "version": "0.1.1",
+    "summary": "Visual refinement and top-control reliability",
+    "scope_ref": "docs/scope/0.1.1.md",
+    "acceptance_ref": "docs/scope/0.1.1.md",
+    "approval_evidence": "2026-12-17 Central: owner explicitly approved proposed 0.1.1 scope and acceptance criteria."
+  }
 }

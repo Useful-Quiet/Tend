@@ -1,7 +1,7 @@
 # Tend — current project context
 
 ## Current stable release — 0.1.0 (2026-12-17 Central)
-Repository Useful-Quiet/Tend, ID 1500259609, main. [Stable release v0.1.0](https://github.com/Useful-Quiet/Tend/releases/tag/v0.1.0), release ID 487367810. Installed 0.1.0 owner-accepted with documented exception. Source of released executable: `a4210e076014e17f108383d67a9a8cee54593a6e`. No active candidate or approved next scope. Review [ROADMAP.md](ROADMAP.md) and [STATUS.json](STATUS.json).
+Repository Useful-Quiet/Tend, ID 1500259609, main. [Stable release v0.1.0](https://github.com/Useful-Quiet/Tend/releases/tag/v0.1.0), release ID 487367810. Installed 0.1.0 owner-accepted with documented exception. Source of released executable: `a4210e076014e17f108383d67a9a8cee54593a6e`. 0.1.1 is approved for development; no active candidate yet. Review [ROADMAP.md](ROADMAP.md) and [STATUS.json](STATUS.json).
 
 Owner approved MVP, C# WinForms/.NET Framework architecture, MIT licensing and infrastructure reuse through candidate preparation. Scope delivered: standalone one focus/break timer, local preferences, quiet opt-in notifications, tray/startup and per-user installer/updater. No account, telemetry, history, automatic cycling or integrations. Original contributions MIT, applicable Tempo/Cubby attribution packaged. Private [MVP and acceptance criteria](https://github.com/Useful-Quiet/Standards/blob/main/products/Focus-MVP.md).
 
@@ -12,5 +12,5 @@ Owner approved MVP, C# WinForms/.NET Framework architecture, MIT licensing and i
 - Publication-only temporary-directory typo repaired at `6dc20888dbfe67f3a7a1140273d5518ee25182bc`; offline promotion smoke checks passed valid exact package, rejected mismatched digest and missing acceptance. Candidate bytes/tag unchanged. Separate promotion [run 50220425997](https://github.com/Useful-Quiet/Tend/actions/runs/50220425997), job 154886368464, completed successfully. No rebuild.
 - Independently verified latest stable release ID 487367810, asset ID 899219873, `Tend-0.1.0.zip`, 38,619 bytes, SHA-256 `23b8b041d51bbab3a17e6fb93034d5da4bd7433b52fd0387964693fd545cbf29`, identical to accepted inner ZIP; tag is unchanged, stable neither draft nor prerelease. Executable unsigned.
 
-## Next action
-Propose 0.1.1 visual refinement from [issue #1](https://github.com/Useful-Quiet/Tend/issues/1): align Tempo styling and investigate top controls; revalidate appearance/keyboard/scaling and functional behavior. No implementation approval yet. First release has no prior stable version for a newer-version upgrade test; validate real update from 0.1.0 on a subsequent release, preserving preferences and checking latest afterward. Optional owner check now: Check for Updates should identify 0.1.0 as latest. Follow shared standards and [release plan](docs/release-plan.md).
+## Active cycle — 0.1.1
+Owner approved visual refinement and top-control fixes on 2026-12-17 Central. See [scope and acceptance](docs/scope/0.1.1.md), [issue #1](https://github.com/Useful-Quiet/Tend/issues/1). Compare Tempo 0.6.0 styling, preserve existing behavior and preferences, prepare candidate after tests. Separate installed acceptance and publication remain required; actual 0.1.0 upgrade is post-publication validation.
