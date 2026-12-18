@@ -1,4 +1,10 @@
 # Changelog
+## 0.1.1 — 2026-12-18 (Central)
+- Refined solid earth-tone widget to align with Tempo; borderless header and accessible menu/hide controls, rounded buttons and consistent settings dialog.
+- DPI-aware layout and keyboard controls; preserved timer, preference, notification, installer and updater functionality.
+
+Candidate [run 50221130598](https://github.com/Useful-Quiet/Tend/actions/runs/50221130598): 297 automated checks passed; owner confirmed all ten installed acceptance checks, explicitly approved publication. [Promotion run 50406082310](https://github.com/Useful-Quiet/Tend/actions/runs/50406082310) succeeded; exact accepted ZIP published without rebuild. [Stable release](https://github.com/Useful-Quiet/Tend/releases/tag/v0.1.1), digest and unchanged tag independently verified. Actual newer-version upgrade from 0.1.0 remains pending. Unsigned executable. See [PROJECT.md](PROJECT.md).
+
 ## 0.1.0 — 2026-12-17 (Central)
 - Standalone Focus/Break timer with explicit phase transitions, local preferences and optional quiet notifications.
 - Per-user installation, tray controls, optional startup, display recovery and verified updater path.
