@@ -1,4 +1,9 @@
 # Changelog
+## 0.1.2 — candidate (2026-12-18 Central)
+- Focus-only optional original Vines and Crystals with actual timer-driven recession; Off default, reduced-motion support, palette-ready semantic paint roles.
+- Tempo-inspired countdown pane and centered editable task heading; local settings retained.
+- Isolated Windows validation passed 324 automated checks; candidate and installed acceptance pending. Not published.
+
 ## 0.1.1 — 2026-12-18 (Central)
 - Refined solid earth-tone widget to align with Tempo; borderless header and accessible menu/hide controls, rounded buttons and consistent settings dialog.
 - DPI-aware layout and keyboard controls; preserved timer, preference, notification, installer and updater functionality.

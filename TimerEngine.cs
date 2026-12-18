@@ -4,7 +4,7 @@ enum Phase { Focus, Break }
 enum TimerState { Idle, Running, Paused }
 sealed class TimerEngine {
     readonly Func<long> now;
-    long deadline, remaining;
+    long deadline, remaining, activeDuration;
     public int FocusMinutes {get;private set;}
     public int BreakMinutes {get;private set;}
     public Phase Phase {get;private set;}
@@ -20,6 +20,7 @@ sealed class TimerEngine {
         FocusMinutes=focus;BreakMinutes=rest;
         if(State==TimerState.Idle && !Completed.HasValue)remaining=Duration;
     }
+    public double FocusRemainingFraction {get{return Phase==Phase.Focus && State!=TimerState.Idle && activeDuration>0?Math.Max(0,Math.Min(1,Remaining/(double)activeDuration)):0;}}
     public long Remaining {get{return State==TimerState.Running?Math.Max(0,deadline-now()):remaining;}}
     public bool Tick() {
         if(State!=TimerState.Running || now()<deadline)return false;
@@ -32,7 +33,7 @@ sealed class TimerEngine {
     }
     public void Start() {
         if(State==TimerState.Running)return;
-        if(State==TimerState.Idle){remaining=Duration;Completed=null;}
+        if(State==TimerState.Idle){remaining=Duration;activeDuration=remaining;Completed=null;}
         deadline=now()+remaining;State=TimerState.Running;
     }
     public bool Pause() {

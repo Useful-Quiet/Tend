@@ -4,6 +4,12 @@ using System.IO;
 static class TimerRegression {
  static int count;
  static void Check(bool value,string name){if(!value)throw new Exception(name);count++;}
+ static Bitmap ArtBitmap(string style,int level,ArtPalette palette){
+  var b=new Bitmap(TendStyle.WidgetSize.Width,TendStyle.WidgetSize.Height);
+  using(var g=Graphics.FromImage(b)){g.Clear(TendStyle.Panel);FocusArtwork.Paint(g,new Rectangle(Point.Empty,TendStyle.WidgetSize),TendStyle.CountdownPane,style,level,palette);}return b;
+ }
+ static int Changed(Bitmap b){int n=0;for(int y=0;y<b.Height;y++)for(int x=0;x<b.Width;x++)if(b.GetPixel(x,y).ToArgb()!=TendStyle.Panel.ToArgb())n++;return n;}
+ static bool Equal(Bitmap a,Bitmap b){for(int y=0;y<a.Height;y++)for(int x=0;x<a.Width;x++)if(a.GetPixel(x,y).ToArgb()!=b.GetPixel(x,y).ToArgb())return false;return true;}
  static int Main(){
   string dir=Path.Combine(Path.GetTempPath(),"TendTest-"+Guid.NewGuid().ToString("N"));
   try{
@@ -41,6 +47,41 @@ static class TimerRegression {
    Check(TendStyle.Panel.ToArgb()==Color.FromArgb(37,41,35).ToArgb()&&TendStyle.Sage.ToArgb()==Color.FromArgb(155,180,125).ToArgb(),"Tempo earth palette");
    Check(TendStyle.PhaseColor(Phase.Focus)==TendStyle.Sage&&TendStyle.PhaseColor(Phase.Break)==TendStyle.Ochre,"phase accents");
    Check(DpiSupport.DialogDpi(TendStyle.WidgetSize,new Rectangle(0,0,320,300),192)==96,"small display fit");
+   // Recoloring does not mutate progress; duration changes during a session do not rescale artwork.
+   long clock=0;var aTimer=new TimerEngine(()=>clock,1,1);
+   Check(FocusArtwork.Level(aTimer,"Vines",true)==0,"idle art clear");
+   aTimer.Start();Check(FocusArtwork.Level(aTimer,"Vines",true)==1000,"start full");
+   clock=15000;Check(FocusArtwork.Level(aTimer,"Vines",true)==750,"quarter elapsed");
+   Check(FocusArtwork.Level(aTimer,"Off",true)==0&&FocusArtwork.Level(aTimer,"Vines",false)==0,"off and reduced motion");
+   aTimer.Pause();clock+=90000;Check(FocusArtwork.Level(aTimer,"Crystals",true)==750,"paused frozen");
+   aTimer.Configure(2,1);Check(FocusArtwork.Level(aTimer,"Vines",true)==750,"configuration does not rescale active art");
+   aTimer.Start();clock+=15000;Check(FocusArtwork.Level(aTimer,"Crystals",true)==500,"resume from true progress");
+   clock+=30000;Check(aTimer.Tick()&&FocusArtwork.Level(aTimer,"Vines",true)==0,"completion clears");
+   aTimer.Start();Check(FocusArtwork.Level(aTimer,"Crystals",true)==0,"break has no art");
+   aTimer.Reset();aTimer.Select(Phase.Focus);aTimer.Start();clock+=10000;aTimer.Reset();Check(FocusArtwork.Level(aTimer,"Crystals",true)==0,"reset clears");
+   Check(FocusArtwork.Normalize(null)=="Off"&&FocusArtwork.Normalize("unknown")=="Off","safe style fallback");
+   var pref=new Preferences();Check(pref.AnimationStyle=="Off","upgrade default off");
+   File.WriteAllText(path,"{\"FocusMinutes\":9,\"BreakMinutes\":4,\"TaskLabel\":\"old\"}");
+   var old=Preferences.Load(path);Check(old.AnimationStyle=="Off"&&old.FocusMinutes==9&&old.TaskLabel=="old","old preference migration");
+   old.AnimationStyle="Crystals";old.Save(path);Check(Preferences.Load(path).AnimationStyle=="Crystals","animation persists");
+   old.AnimationStyle="other";old.Save(path);Check(Preferences.Load(path).AnimationStyle=="Off","unknown preference safe");
+   var canvas2=new Rectangle(Point.Empty,TendStyle.WidgetSize);var pane=TendStyle.CountdownPane;
+   Check(pane.Contains(TendStyle.WidgetRects[5])&&pane.Contains(TendStyle.WidgetRects[6]),"countdown/status protected");
+   foreach(string style in new[]{"Vines","Crystals"}){
+    using(var empty=ArtBitmap(style,0,null))
+    using(var mid=ArtBitmap(style,500,null))
+    using(var full=ArtBitmap(style,1000,null))
+    using(var repeat=ArtBitmap(style,1000,null))
+    using(var alternate=ArtBitmap(style,1000,new ArtPalette(Color.Black,Color.Blue,Color.Cyan,Color.Yellow,Color.Green,Color.Purple))){
+     int ePix=Changed(empty),mPix=Changed(mid),fPix=Changed(full);
+     Check(ePix==0&&mPix>0&&fPix>mPix,"receding artwork coverage "+style);
+     Check(full.GetPixel(pane.Left+pane.Width/2,pane.Top+pane.Height/2).ToArgb()==TendStyle.Panel.ToArgb(),"countdown excluded "+style);
+     Check(Equal(full,repeat),"deterministic artwork "+style);
+     Check(!Equal(full,alternate),"palette changes paint "+style);
+     Check(ArtPalette.Earth.Leaf==TendStyle.Sage,"approved fallback "+style);
+    }
+   }
+   using(var vines=ArtBitmap("Vines",1000,null))using(var crystals=ArtBitmap("Crystals",1000,null))Check(!Equal(vines,crystals),"distinct artwork");
    Console.WriteLine("Passed "+count+" timer/preferences/display/style checks.");return 0;
   }catch(Exception e){Console.Error.WriteLine(e);return 1;}finally{if(Directory.Exists(dir))Directory.Delete(dir,true);}
  }
