@@ -1,16 +1,13 @@
 # Tend roadmap
 
 ## In development
-None.
+- **0.1.2 — Focus progress animations, palette-ready artwork and Tempo-style pane/title.** Issues #2, #3, #5. Owner approved scope and acceptance 2026-12-18 Central; [scope](docs/scope/0.1.2.md).
 
 ## Up next
 None approved.
 
 ## Planned
-1. **Selectable timer progress animations.** [Issue #2](https://github.com/Useful-Quiet/Tend/issues/2). Original vines and crystal styles cover the widget except the countdown on start and recede with actual timer progress to zero; selectable/optional, with accessible controls and reduced-motion considerations. Scope/version provisional; owner approval required before implementation.
-2. **Palette-swappable animation artwork.** [Issue #3](https://github.com/Useful-Quiet/Tend/issues/3). Separate animation style from semantic palette colors to support future approved Useful Quiet palettes; retain readable countdown, persisted selection and fallback behavior. Consider bundling the palette architecture with animation implementation to avoid rework. Scope/version provisional; owner approval required before implementation.
-
-3. **Tempo-style countdown pane and centered task title.** [Issue #5](https://github.com/Useful-Quiet/Tend/issues/5). Add a rounded contrasting card behind countdown, matching Tempo’s calendar pane; replace permanent left-aligned task textbox styling with a centered, bold title-like label while preserving editing. Coordinate with animation/palette work. Scope/version provisional; owner approval required before implementation.
+None.
 
 ## Backlog
 None recorded.

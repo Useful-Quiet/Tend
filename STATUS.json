@@ -2,15 +2,21 @@
   "schema_version": 1,
   "app": "Tend",
   "recorded_date": "2026-12-18",
-  "stage": "ready_for_planning",
-  "active_version": null,
+  "stage": "developing",
+  "active_version": "0.1.2",
   "installed_version": "0.1.1",
   "installed_evidence": "2026-12-18 Central: owner confirmed actual automatic 0.1.0 → 0.1.1 upgrade, installed 0.1.1, preferences and widget placement preserved, and subsequent latest-version check. All ten installed candidate checks previously passed.",
   "published_version": "0.1.1",
-  "objective": "Plan timer progress animations, palette-swappable artwork and Tempo-style countdown pane/task title",
-  "next_action": "Propose first Planned milestone and acceptance criteria; consider bundling related palette architecture and visual pane/task styling. No new scope approved.",
-  "owner_action": "Review and explicitly approve or revise next proposed scope.",
+  "objective": "Selectable timer animations, palette-ready artwork and Tempo-style visual refinement",
+  "next_action": "Implement and validate approved scope; prepare candidate",
+  "owner_action": null,
   "candidate_run_id": null,
-  "proposed": true,
-  "approved_scope": null
+  "proposed": false,
+  "approved_scope": {
+    "version": "0.1.2",
+    "summary": "Focus animations (Vines/Crystals/Off), palette abstraction, countdown pane and centered editable task title",
+    "scope_ref": "docs/scope/0.1.2.md",
+    "acceptance_ref": "docs/scope/0.1.2.md",
+    "approval_evidence": "Owner explicitly approved scope and all twelve acceptance criteria on 2026-12-18 Central."
+  }
 }
