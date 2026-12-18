@@ -1,7 +1,7 @@
 # Tend roadmap
 
 ## In development
-- **0.1.1 — Visual refinement and top-control fixes.** Owner approved 2026-12-17 Central; installed acceptance and stable publication verified 2026-12-18 Central; actual automatic upgrade verification pending; [scope and acceptance](docs/scope/0.1.1.md), [issue #1](https://github.com/Useful-Quiet/Tend/issues/1).
+None.
 
 ## Up next
 None approved.
@@ -14,4 +14,5 @@ None approved.
 None recorded.
 
 ## Completed
+- **0.1.1 — Visual refinement and top-control fixes.** Owner accepted all ten installed checks; exact stable artifact published and verified 2026-12-18 Central. Real 0.1.0 → 0.1.1 automatic upgrade, version, preferences/placement and subsequent latest check owner-confirmed. [Release](https://github.com/Useful-Quiet/Tend/releases/tag/v0.1.1), [validation](docs/validation/through-0.1.1.md), issues #1 and #4.
 - **0.1.0 — Standalone focus and break timer MVP.** Published and verified 2026-12-17 Central, accepted with documented deferred visual exception. See [release](https://github.com/Useful-Quiet/Tend/releases/tag/v0.1.0) and [PROJECT.md](PROJECT.md).

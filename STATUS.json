@@ -2,21 +2,15 @@
   "schema_version": 1,
   "app": "Tend",
   "recorded_date": "2026-12-18",
-  "stage": "published_pending_validation",
-  "active_version": "0.1.1",
+  "stage": "ready_for_planning",
+  "active_version": null,
   "installed_version": "0.1.1",
-  "installed_evidence": "2026-12-18 Central: owner reported all ten installed acceptance checks passed for exact candidate run 50221130598, artifact 17192454786, and explicitly authorized publication.",
+  "installed_evidence": "2026-12-18 Central: owner confirmed actual automatic 0.1.0 → 0.1.1 upgrade, installed 0.1.1, preferences and widget placement preserved, and subsequent latest-version check. All ten installed candidate checks previously passed.",
   "published_version": "0.1.1",
-  "objective": "Visual refinement and top-control reliability",
-  "next_action": "Owner reinstalls verified stable 0.1.0 without uninstalling, confirms settings, then uses Check for updates to upgrade to 0.1.1 and verifies version/preferences/latest check.",
-  "owner_action": "Complete real automatic upgrade validation from 0.1.0 to 0.1.1.",
-  "candidate_run_id": 50221130598,
-  "proposed": false,
-  "approved_scope": {
-    "version": "0.1.1",
-    "summary": "Visual refinement and top-control reliability",
-    "scope_ref": "docs/scope/0.1.1.md",
-    "acceptance_ref": "docs/scope/0.1.1.md",
-    "approval_evidence": "2026-12-17 Central: owner explicitly approved proposed 0.1.1 scope and acceptance criteria."
-  }
+  "objective": "Plan selectable timer progress animations and palette-swappable artwork",
+  "next_action": "Propose first Planned milestone and acceptance criteria; consider bundling palette architecture to avoid rework. No new scope approved.",
+  "owner_action": "Review and explicitly approve or revise next proposed scope.",
+  "candidate_run_id": null,
+  "proposed": true,
+  "approved_scope": null
 }
