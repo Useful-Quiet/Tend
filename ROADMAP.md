@@ -11,7 +11,7 @@ None approved.
 None. Active scope: private [MVP and acceptance criteria](https://github.com/Useful-Quiet/Standards/blob/main/products/Focus-MVP.md).
 
 ## Backlog
-No additional features recorded. Out-of-scope ideas are not commitments.
+- [#1 — Align Tend appearance with Tempo and refine top controls](https://github.com/Useful-Quiet/Tend/issues/1). Deferred from 0.1.0 installed validation; not yet approved for implementation.
 
 ## Completed
 Framework onboarding records only; no released milestone.
