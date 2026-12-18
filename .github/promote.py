@@ -67,7 +67,7 @@ with zipfile.ZipFile(io.BytesIO(archive)) as outer:
 with zipfile.ZipFile(io.BytesIO(package)) as inner:
     require(inner.testzip() is None and sorted(inner.namelist()) == sorted(["Tend.exe", "README.md", "LICENSE", "LICENSE-Cubby.txt", "NOTICE.md", "SOURCE-COMMIT.txt"]), "Invalid package")
     require(inner.read("SOURCE-COMMIT.txt").decode("utf-8-sig").strip() == sha, "Packaged source mismatch")
-with tempfile.TendraryDirectory() as temp:
+with tempfile.TemporaryDirectory() as temp:
     path = pathlib.Path(temp) / name
     path.write_bytes(package)
     checksum = "sha256:" + hashlib.sha256(package).hexdigest()
