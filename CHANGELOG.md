@@ -2,7 +2,7 @@
 ## 0.1.2 — candidate (2026-12-18 Central)
 - Focus-only optional original Vines and Crystals with actual timer-driven recession; Off default, reduced-motion support, palette-ready semantic paint roles.
 - Tempo-inspired countdown pane and centered editable task heading; local settings retained.
-- Isolated Windows validation passed 324 automated checks; candidate and installed acceptance pending. Not published.
+- Isolated Windows validation and [candidate run 50409425566](https://github.com/Useful-Quiet/Tend/actions/runs/50409425566) passed 324 automated checks; package/tag validated. Installed acceptance and publication approval pending. Not published.
 
 ## 0.1.1 — 2026-12-18 (Central)
 - Refined solid earth-tone widget to align with Tempo; borderless header and accessible menu/hide controls, rounded buttons and consistent settings dialog.
