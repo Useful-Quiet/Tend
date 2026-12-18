@@ -14,3 +14,8 @@ Owner approved MVP, C# WinForms/.NET Framework architecture, MIT licensing and i
 
 ## Active cycle — 0.1.1
 Owner approved visual refinement and top-control fixes on 2026-12-17 Central. See [scope and acceptance](docs/scope/0.1.1.md), [issue #1](https://github.com/Useful-Quiet/Tend/issues/1). Compare Tempo 0.6.0 styling, preserve existing behavior and preferences, prepare candidate after tests. Separate installed acceptance and publication remain required; actual 0.1.0 upgrade is post-publication validation.
+
+## 0.1.1 implementation and local validation
+- Replaced the native title bar and conflicting settings-button dock/anchor geometry with a borderless solid rounded interface, accessible menu opener and hide button; retained real keyboard-focusable WinForms controls. The menu shares existing tray actions. Applied Tempo 0.6.0 earth palette, typography, rounded controls, and logical DPI layout; settings uses the same visual system.
+- Preserved timer, preferences, notification, installer and updater source. Exact cause of owner-reported top-button irregularities is not independently reproduced; installed acceptance is required.
+- Local Windows .NET Framework compilation succeeded with existing reflection DTO warnings; executable version 0.1.1 verified. 250 timer/preferences/display/style checks and 33 updater checks passed (including scaled layout bounds and non-overlap). Release infrastructure and package verification are gated in candidate CI. Candidate request issued; no publication permission or installed acceptance yet.

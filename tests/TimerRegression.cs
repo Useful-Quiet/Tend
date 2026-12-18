@@ -30,7 +30,18 @@ static class TimerRegression {
    File.WriteAllText(path,"invalid");Check(Preferences.Load(path).FocusMinutes==25,"malformed recovery");
    var area=new Rectangle(0,0,1920,1080);var fitted=DpiSupport.Fit(new Rectangle(-500,2000,320,290),area);
    Check(area.Contains(fitted),"placement recovery");Check(DpiSupport.Scale(96,96,144)==144,"DPI scaling");
-   Console.WriteLine("Passed "+count+" timer/preferences/display checks.");return 0;
+   // Layout slots remain bounded and disjoint at representative Windows DPI settings.
+   foreach(int dpi in new[]{96,120,144,192}){
+    var canvas=new Rectangle(0,0,DpiSupport.Scale(TendStyle.WidgetSize.Width,96,dpi),DpiSupport.Scale(TendStyle.WidgetSize.Height,96,dpi));
+    for(int i=0;i<TendStyle.WidgetRects.Length;i++){
+     var a=DpiSupport.ScaleRect(TendStyle.WidgetRects[i],96,dpi);Check(canvas.Contains(a),"widget slot bounded");
+     for(int j=i+1;j<TendStyle.WidgetRects.Length;j++)Check(!a.IntersectsWith(DpiSupport.ScaleRect(TendStyle.WidgetRects[j],96,dpi)),"widget slots disjoint");
+    }
+   }
+   Check(TendStyle.Panel.ToArgb()==Color.FromArgb(37,41,35).ToArgb()&&TendStyle.Sage.ToArgb()==Color.FromArgb(155,180,125).ToArgb(),"Tempo earth palette");
+   Check(TendStyle.PhaseColor(Phase.Focus)==TendStyle.Sage&&TendStyle.PhaseColor(Phase.Break)==TendStyle.Ochre,"phase accents");
+   Check(DpiSupport.DialogDpi(TendStyle.WidgetSize,new Rectangle(0,0,320,300),192)==96,"small display fit");
+   Console.WriteLine("Passed "+count+" timer/preferences/display/style checks.");return 0;
   }catch(Exception e){Console.Error.WriteLine(e);return 1;}finally{if(Directory.Exists(dir))Directory.Delete(dir,true);}
  }
 }
