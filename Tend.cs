@@ -11,8 +11,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Tend")]
 [assembly: AssemblyCompany("Useful Quiet")]
 [assembly: AssemblyProduct("Tend")]
-[assembly: AssemblyVersion("0.1.1.0")]
-[assembly: AssemblyFileVersion("0.1.1.0")]
+[assembly: AssemblyVersion("0.1.2.0")]
+[assembly: AssemblyFileVersion("0.1.2.0")]
 
 static class Program {
     [DllImport("kernel32.dll")] internal static extern ulong GetTickCount64();
@@ -86,7 +86,7 @@ sealed class TendContext:ApplicationContext {
         Show();using(var dlg=new SettingsForm(prefs)){
             if(dlg.ShowDialog(widget)!=DialogResult.OK)return;
             try{if(dlg.Startup!=Installer.Startup)Installer.ToggleStartup();}catch(Exception ex){MessageBox.Show(widget,"Startup setting could not be changed.\n"+ex.Message,"Tend");return;}
-            prefs.FocusMinutes=dlg.FocusMinutes;prefs.BreakMinutes=dlg.Break;prefs.Notify=dlg.Notifications;engine.Configure(dlg.FocusMinutes,dlg.Break);dirty=true;Save();Refresh();
+            prefs.FocusMinutes=dlg.FocusMinutes;prefs.BreakMinutes=dlg.Break;prefs.Notify=dlg.Notifications;prefs.AnimationStyle=dlg.AnimationStyle;engine.Configure(dlg.FocusMinutes,dlg.Break);dirty=true;Save();Refresh();
         }
     }
     public void Quit(){if(quitting)return;Save();quitting=true;tick.Stop();widget.Close();ExitThread();}

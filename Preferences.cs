@@ -7,10 +7,11 @@ sealed class Preferences {
     public int BreakMinutes {get;set;}
     public string TaskLabel {get;set;}
     public bool Notify {get;set;}
+    public string AnimationStyle {get;set;}
     public int X {get;set;}
     public int Y {get;set;}
     public bool HasPosition {get;set;}
-    public Preferences(){FocusMinutes=25;BreakMinutes=5;TaskLabel="";}
+    public Preferences(){FocusMinutes=25;BreakMinutes=5;TaskLabel="";AnimationStyle="Off";}
     public static string FilePath {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Useful Quiet","Tend","preferences.json");}}
     public static Preferences Load(string path){
         try {
@@ -20,6 +21,7 @@ sealed class Preferences {
             if(!TimerEngine.Valid(p.FocusMinutes))p.FocusMinutes=25;
             if(!TimerEngine.Valid(p.BreakMinutes))p.BreakMinutes=5;
             p.TaskLabel=p.TaskLabel??"";
+            p.AnimationStyle=FocusArtwork.Normalize(p.AnimationStyle);
             if(p.TaskLabel.Length>240)p.TaskLabel=p.TaskLabel.Substring(0,240);
             return p;
         } catch {return new Preferences();}
