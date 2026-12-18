@@ -2,21 +2,15 @@
   "schema_version": 1,
   "app": "Tend",
   "recorded_date": "2026-12-17",
-  "stage": "publishing",
-  "active_version": "0.1.0",
+  "stage": "ready_for_planning",
+  "active_version": null,
   "installed_version": "0.1.0",
   "installed_evidence": "2026-12-17 Central: owner reported installed checks 1–8 and 10 passed; check 9 appearance mismatch and top-button irregularities deferred. Owner explicitly accepted exact 0.1.0 candidate with these exceptions and approved publication.",
-  "published_version": null,
-  "objective": "Promote owner-accepted exact Tend 0.1.0 candidate",
-  "next_action": "Verify exact-artifact publication workflow and stable release asset digest, size and tag.",
-  "owner_action": null,
-  "candidate_run_id": 49994909387,
-  "proposed": false,
-  "approved_scope": {
-    "version": "0.1.0",
-    "summary": "Standalone focus and break timer MVP; C# WinForms/.NET Framework, MIT with applicable attribution and infrastructure reuse.",
-    "scope_ref": "https://github.com/Useful-Quiet/Standards/blob/main/products/Focus-MVP.md",
-    "acceptance_ref": "https://github.com/Useful-Quiet/Standards/blob/main/products/Focus-MVP.md#proposed-acceptance-checks",
-    "approval_evidence": "2026-12-17 Central: owner explicitly approved MVP scope, acceptance criteria, architecture, MIT licensing and infrastructure reuse through candidate preparation."
-  }
+  "published_version": "0.1.0",
+  "objective": "Review proposed 0.1.1 visual refinement scope",
+  "next_action": "Optional same-version update check now that 0.1.0 is stable; propose 0.1.1 appearance and top-control refinements from issue #1, with real newer-version upgrade validation. No next scope approved.",
+  "owner_action": "Approve or revise proposed 0.1.1 scope in next release cycle.",
+  "candidate_run_id": null,
+  "proposed": true,
+  "approved_scope": null
 }

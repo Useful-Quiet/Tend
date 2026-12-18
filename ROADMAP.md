@@ -1,17 +1,16 @@
 # Tend roadmap
-First release version is provisional. See [PROJECT.md](PROJECT.md) and [STATUS.json](STATUS.json).
 
 ## In development
-**0.1.0 — Standalone focus and break timer MVP.** Owner approved scope, acceptance, architecture and licensing 2026-12-17 Central. See private MVP linked below.
+None.
 
 ## Up next
 None approved.
 
 ## Planned
-None. Active scope: private [MVP and acceptance criteria](https://github.com/Useful-Quiet/Standards/blob/main/products/Focus-MVP.md).
+1. **Proposed 0.1.1 — Visual refinement and top-control fixes.** [Issue #1](https://github.com/Useful-Quiet/Tend/issues/1). Align with Tempo styling, diagnose top-button irregularities, retest appearance, keyboard/display scaling and timer controls. Include first real newer-version upgrade validation from 0.1.0 with preference preservation. Scope/version provisional; owner approval required before implementation.
 
 ## Backlog
-- [#1 — Align Tend appearance with Tempo and refine top controls](https://github.com/Useful-Quiet/Tend/issues/1). Deferred from 0.1.0 installed validation; not yet approved for implementation.
+None recorded.
 
 ## Completed
-Framework onboarding records only; no released milestone.
+- **0.1.0 — Standalone focus and break timer MVP.** Published and verified 2026-12-17 Central, accepted with documented deferred visual exception. See [release](https://github.com/Useful-Quiet/Tend/releases/tag/v0.1.0) and [PROJECT.md](PROJECT.md).

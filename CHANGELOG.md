@@ -1,12 +1,7 @@
 # Changelog
-
-## 0.1.0 — Unreleased candidate
+## 0.1.0 — 2026-12-17 (Central)
 - Standalone Focus/Break timer with explicit phase transitions, local preferences and optional quiet notifications.
 - Per-user installation, tray controls, optional startup, display recovery and verified updater path.
-- Candidate-only workflow and separate exact-artifact publication gates. Installed acceptance and publication pending.
+- Candidate-only workflow and separate exact-artifact publication gates.
 
-Candidate build verified 2026-12-17 Central: [run 49994909387](https://github.com/Useful-Quiet/Tend/actions/runs/49994909387), 74 automated checks passed, package and exact tag verified. Candidate only; installed acceptance and publication not yet authorized.
-
-Installed validation 2026-12-17 Central: checks 1–8 and 10 passed; check 9 appearance mismatch and top-button irregularities tracked in [#1](https://github.com/Useful-Quiet/Tend/issues/1). Owner indicated deferral acceptable; explicit exception acceptance and publication authorization remain pending.
-
-Owner explicitly accepted the exact 0.1.0 candidate and authorized publication with the deferred check 9 exception, 2026-12-17 Central. Publication pending.
+Candidate [run 49994909387](https://github.com/Useful-Quiet/Tend/actions/runs/49994909387): 74 automated checks passed. Owner reported installed checks 1–8 and 10 passed; accepted with deferred check 9 appearance mismatch and top-button irregularities ([#1](https://github.com/Useful-Quiet/Tend/issues/1)), explicitly approved publication. Publication-only typo repaired and offline smoke checks passed; no application rebuild. Promotion [run 50220425997](https://github.com/Useful-Quiet/Tend/actions/runs/50220425997) successful; exact accepted ZIP, size/digest and tag independently verified. See [stable release](https://github.com/Useful-Quiet/Tend/releases/tag/v0.1.0) and [PROJECT.md](PROJECT.md). Unsigned executable; real newer-version automatic upgrade remains to be validated in a subsequent release.
