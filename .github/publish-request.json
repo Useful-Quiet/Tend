@@ -1,13 +1,13 @@
 {
-  "version": "0.1.1",
-  "source_sha": "944437d71938989cec5739d993d4aaa493bba0fd",
-  "run_id": 50221130598,
-  "artifact_id": 17192454786,
-  "artifact_digest": "sha256:e9b3a8e07fe6dc88e32fc9e0762a4418e53df072e7bb266c438802c22826e67a",
-  "package_digest": "sha256:f58940e324718e9466faae0af7421860aee49c618cb68a382d390ef468091320",
+  "version": "0.1.3",
+  "source_sha": "f1353d95de1a94fc74c0b9a195a52f29f6eac0d0",
+  "run_id": 50421526704,
+  "artifact_id": 17281572374,
+  "artifact_digest": "sha256:007587d3cbd6ccca991bac99a17555f008a90d23164e4b36a03bf8cc28e9e57e",
+  "package_digest": "sha256:77648de630a4d31601af1081e3ded26345793670cd1e210fda11f9664f77ac50",
   "repository_id": 1500259609,
   "workflow_id": 457551866,
   "accepted": true,
-  "accepted_by": "David Lee — 2026-12-18 Central; all ten installed acceptance checks passed and explicit publication approval",
-  "notes": "## Visual refinement and control reliability\n- Tempo-aligned solid earth-tone styling, borderless rounded widget, refined typography and rounded buttons.\n- Redesigned header menu and hide controls, consistent settings dialog, keyboard-accessible controls and DPI-aware layout.\n- Existing timer, notifications, local preferences, installer and updater behavior preserved.\n\n297 automated checks passed; owner confirmed all ten installed acceptance checks. Published from the exact accepted package without rebuilding. Unsigned executable; Windows may display a security warning. Actual automatic upgrade from 0.1.0 remains to be validated after publication."
+  "accepted_by": "David Lee — 2026-12-18 Central; installed validation passed and explicit publication approval",
+  "notes": "## Wild Canopy and timer visual refinement\n- Wild Canopy: curved, branching botanical growth from nineteen perimeter origins, original veined leaves and timer-synchronized growth/recession.\n- Optional animation settings, reduced-motion behavior, palette-ready rendering, Tempo-inspired countdown pane and centered editable task title.\n- Existing Crystals option remains available; redesign planned separately.\n\n338 automated checks passed; owner confirmed installed validation and explicitly authorized publication. Unsigned executable; Windows may display a security warning. Real automatic upgrade from the previous stable 0.1.1 requires post-publication validation."
 }
