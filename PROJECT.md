@@ -14,3 +14,5 @@ Standalone Windows 11 focus/break widget, C# WinForms/.NET Framework, MIT; appli
 
 ## Active cycle — 0.1.4
 Owner selected final Mineral Bloom mixed-earth visual prototype and explicitly approved scope and acceptance criteria on 2026-12-18 Central. [Scope](docs/scope/0.1.4.md), [issue #6](https://github.com/Useful-Quiet/Tend/issues/6). Refine the existing Crystals renderer only; legacy stored Crystals value retained and displayed as Mineral Bloom. Preserve Wild Canopy, Off, native interface and all release gates. Candidate preparation only; stable 0.1.3.
+
+- Isolated Windows validation [run 50424267314](https://github.com/Useful-Quiet/Tend/actions/runs/50424267314), source `deccbac97eb1a832a2e64fba2390785d09387790`: compilation and release infrastructure, 33 updater and 305 timer/preferences/display/style checks passed. Candidate requested from the same tested source.

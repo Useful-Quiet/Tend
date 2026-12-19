@@ -11,8 +11,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Tend")]
 [assembly: AssemblyCompany("Useful Quiet")]
 [assembly: AssemblyProduct("Tend")]
-[assembly: AssemblyVersion("0.1.3.0")]
-[assembly: AssemblyFileVersion("0.1.3.0")]
+[assembly: AssemblyVersion("0.1.4.0")]
+[assembly: AssemblyFileVersion("0.1.4.0")]
 
 static class Program {
     [DllImport("kernel32.dll")] internal static extern ulong GetTickCount64();

@@ -93,9 +93,22 @@ static class TimerRegression {
    canopy.Start();vc+=29250;Check(canopy.Tick()&&FocusArtwork.VisualLevel(canopy,"Vines",true)==0,"zero clears");
    canopy.Select(Phase.Focus);canopy.Start();vc+=1000;Check(FocusArtwork.VisualLevel(canopy,"Vines",false)==0&&!FocusArtwork.IsGrowing(canopy,"Vines",false),"reduced motion suppresses intro");
    canopy.Reset();Check(FocusArtwork.VisualLevel(canopy,"Vines",true)==0,"reset clear");
+   // Mineral Bloom visual progress uses the same session clock; intro is rapid but not replayed.
+   long mc=0;var bloom=new TimerEngine(()=>mc,1,1);bloom.Start();
+   Check(FocusArtwork.VisualLevel(bloom,"Crystals",true)==0&&FocusArtwork.IsGrowing(bloom,"Crystals",true),"intro starts clear");
+   mc=750;Check(FocusArtwork.VisualLevel(bloom,"Crystals",true)==500,"intro eased midpoint");
+   bloom.Pause();mc+=5000;Check(FocusArtwork.VisualLevel(bloom,"Crystals",true)==500&&!FocusArtwork.IsGrowing(bloom,"Crystals",true),"intro pause frozen");
+   bloom.Start();mc+=750;Check(FocusArtwork.VisualLevel(bloom,"Crystals",true)==1000&&!FocusArtwork.IsGrowing(bloom,"Crystals",true),"intro full without replay");
+   mc+=29250;Check(FocusArtwork.VisualLevel(bloom,"Crystals",true)==500,"proportional recession");
+   bloom.Pause();mc+=100000;Check(FocusArtwork.VisualLevel(bloom,"Crystals",true)==500,"paused recession");
+   bloom.Start();mc+=29250;Check(bloom.Tick()&&FocusArtwork.VisualLevel(bloom,"Crystals",true)==0,"zero clears");
+   bloom.Select(Phase.Focus);bloom.Start();mc+=1000;Check(FocusArtwork.VisualLevel(bloom,"Crystals",false)==0&&!FocusArtwork.IsGrowing(bloom,"Crystals",false),"reduced motion suppresses intro");
+   bloom.Reset();Check(FocusArtwork.VisualLevel(bloom,"Crystals",true)==0,"reset clear");
+   Check(FocusArtwork.Normalize("Mineral Bloom")=="Crystals"&&FocusArtwork.DisplayStyle("Crystals")=="Mineral Bloom","Mineral Bloom legacy preference identity");
+   Check(MineralBloom.OriginCount==17&&MineralBloom.CrystalCount==289,"Mineral Bloom bounded colonies");
    Check(FocusArtwork.Normalize("Wild Canopy")=="Vines"&&FocusArtwork.DisplayStyle("Vines")=="Wild Canopy","legacy preference identity");
    Check(WildCanopy.OriginCount==19,"all nineteen perimeter origins");
-   using(var full=ArtBitmap("Vines",1000,null)){
+   foreach(string artStyle in new[]{"Vines","Crystals"})using(var full=ArtBitmap(artStyle,1000,null)){
     int top=0,bottom=0,left=0,right=0,protectedPixels=0;
     for(int y=0;y<full.Height;y++)for(int x=0;x<full.Width;x++)if(full.GetPixel(x,y).ToArgb()!=TendStyle.Panel.ToArgb()){
      if(y<12)top++;if(y>=full.Height-12)bottom++;if(x<12)left++;if(x>=full.Width-12)right++;
@@ -105,9 +118,9 @@ static class TimerRegression {
     Check(protectedPixels==0,"entire protected countdown interior clear");
    }
    // Exercise vector geometry and bounded texture cache at representative scale.
-   using(var large=new Bitmap(640,600))using(var g=Graphics.FromImage(large)){
+   foreach(string artStyle in new[]{"Vines","Crystals"})using(var large=new Bitmap(640,600))using(var g=Graphics.FromImage(large)){
     g.Clear(TendStyle.Panel);g.ScaleTransform(2,2);
-    FocusArtwork.Paint(g,new Rectangle(Point.Empty,TendStyle.WidgetSize),TendStyle.CountdownPane,"Vines",1000,ArtPalette.Earth);
+    FocusArtwork.Paint(g,new Rectangle(Point.Empty,TendStyle.WidgetSize),TendStyle.CountdownPane,artStyle,1000,ArtPalette.Earth);
     Check(large.GetPixel(320,300).ToArgb()==TendStyle.Panel.ToArgb(),"scaled protected pane");
    }
    Console.WriteLine("Passed "+count+" timer/preferences/display/style checks.");return 0;
