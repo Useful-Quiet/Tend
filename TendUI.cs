@@ -61,7 +61,8 @@ sealed class TendButton:Button {
         Color fill=Enabled?(pressed?TendStyle.Mix(tint,TendStyle.Dark,.18):hot?TendStyle.Mix(tint,TendStyle.Ink,.12):tint):tint;
         Color ink=Enabled||tint!=TendStyle.Card?textColor:TendStyle.Dim;
         if(SystemInformation.HighContrast){fill=SystemColors.Control;ink=Enabled?SystemColors.ControlText:SystemColors.GrayText;}
-        var r=Rectangle.Inflate(ClientRectangle,-1,-1);if(!TitleLike||hot||Focused)TendStyle.Fill(g,r,fill,r.Height/2);
+        var r=Rectangle.Inflate(ClientRectangle,-1,-1);if(!TitleLike||hot||Focused||SystemInformation.HighContrast)TendStyle.Fill(g,r,fill,r.Height/2);
+        else {int tw=Math.Min(r.Width,Math.Max(60,TextRenderer.MeasureText(Text,Font).Width+16));TendStyle.Fill(g,new Rectangle(r.Left+(r.Width-tw)/2,r.Top,tw,r.Height),TendStyle.Panel,7);}
         TextRenderer.DrawText(g,Text,Font,ClientRectangle,ink,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine|TextFormatFlags.NoPrefix|TextFormatFlags.EndEllipsis);
         if(Focused&&ShowFocusCues){var f=Rectangle.Inflate(r,-3,-3);if(f.Width>2&&f.Height>2)using(var p=new Pen(SystemInformation.HighContrast?SystemColors.Highlight:textColor,2))using(var path=TendStyle.Rounded(f,f.Height/2))g.DrawPath(p,path);}
     }
@@ -145,7 +146,7 @@ sealed class TendForm:TendSurface {
     public TendForm(TendContext owner,Preferences prefs,Icon icon):base(TendStyle.WidgetSize){
         context=owner;this.prefs=prefs;Icon=icon;
         var r=TendStyle.WidgetRects;
-        var title=MakeLabel("Tend",r[0],12,FontStyle.Bold,ContentAlignment.MiddleLeft);DragFrom(title);
+        var title=MakeLabel("Tend",r[0],12,FontStyle.Bold,ContentAlignment.MiddleLeft);DragFrom(title);title.BackColor=Color.Transparent;
         var more=MakeButton("…","Open Tend menu",0,r[1],null);more.Click+=(s,e)=>context.ShowMenu(more);
         MakeButton("×","Hide Tend widget",1,r[2],()=>context.Hide());
         focus=MakeButton("Focus","Select focus phase",2,r[3],()=>context.Select(Phase.Focus));
@@ -164,7 +165,7 @@ sealed class TendForm:TendSurface {
         var primaryScreen=Screen.PrimaryScreen;var area=primaryScreen.WorkingArea;var dpi=DpiSupport.MonitorDpi(primaryScreen);
         var location=prefs.HasPosition?new Point(prefs.X,prefs.Y):new Point(area.Right-DpiSupport.Scale(TendStyle.WidgetSize.Width+24,96,dpi),area.Top+DpiSupport.Scale(24,96,dpi));
         Initialize(location,Screen.FromPoint(location));
-        foreach(Control c in Controls)if(c is TendButton && c!=taskTitle)c.BackColor=Color.Transparent;
+        foreach(Control c in Controls)if(c is TendButton)c.BackColor=Color.Transparent;
         SizeChanged+=(s,e)=>ClearBackdrop();
         Move+=(s,e)=>context.Moved();Resize+=(s,e)=>{if(WindowState==FormWindowState.Minimized){context.Hide();WindowState=FormWindowState.Normal;}};
     }
@@ -182,14 +183,17 @@ sealed class TendForm:TendSurface {
                 g.SmoothingMode=SmoothingMode.AntiAlias;
                 FocusArtwork.Paint(g,new Rectangle(Point.Empty,TendStyle.WidgetSize),TendStyle.CountdownPane,artStyle,artLevel,ArtPalette.Earth);
                 TendStyle.Fill(g,TendStyle.CountdownPane,TendStyle.Card,12);
+                TendStyle.Fill(g,new Rectangle(12,7,75,36),TendStyle.Panel,7);
             }
         }
         e.Graphics.DrawImageUnscaled(backdrop,0,0);
     }
     protected override void Dispose(bool disposing){if(disposing&&backdrop!=null){backdrop.Dispose();backdrop=null;}base.Dispose(disposing);}
+    public bool FastArtwork {get;private set;}
     public void Render(TimerEngine timer){
         string style=FocusArtwork.Normalize(prefs.AnimationStyle);
-        int level=FocusArtwork.Level(timer,style,Visible&&timer.State!=TimerState.Idle&&FocusArtwork.MotionAllowed());
+        bool motion=Visible&&timer.State!=TimerState.Idle&&style!="Off"&&FocusArtwork.MotionAllowed();
+        int level=FocusArtwork.VisualLevel(timer,style,motion);FastArtwork=FocusArtwork.IsGrowing(timer,style,motion);
         if(artStyle!=style||artLevel!=level){artStyle=style;artLevel=level;ClearBackdrop();}
 
         bool idle=timer.State==TimerState.Idle;
@@ -218,7 +222,7 @@ sealed class SettingsForm:TendSurface {
         focus=Number(prefs.FocusMinutes,"Focus minutes",1,new Rectangle(224,54,100,32));rest=Number(prefs.BreakMinutes,"Break minutes",2,new Rectangle(224,91,100,32));
         MakeLabel("Focus animation",new Rectangle(16,127,152,32),10,FontStyle.Regular,ContentAlignment.MiddleLeft);
         animation=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,BackColor=TendStyle.Card,AccessibleName="Focus animation",TabIndex=3,FlatStyle=FlatStyle.Flat};
-        animation.Items.AddRange(FocusArtwork.Styles);animation.SelectedItem=FocusArtwork.Normalize(prefs.AnimationStyle);Add(animation,new Rectangle(174,127,150,32));
+        animation.Items.AddRange(FocusArtwork.Styles);animation.SelectedItem=FocusArtwork.DisplayStyle(prefs.AnimationStyle);Add(animation,new Rectangle(174,127,150,32));
         notifications=new CheckBox{Text="Quiet completion notifications",Checked=prefs.Notify,TabIndex=4};
         startup=new CheckBox{Text="Start with Windows",Checked=Installer.Startup,TabIndex=5};
         Add(notifications,new Rectangle(16,174,308,28));Add(startup,new Rectangle(16,205,308,28));

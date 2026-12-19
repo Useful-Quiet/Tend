@@ -1,0 +1,26 @@
+name: Isolated Tend 0.1.3 validation
+on:
+  push:
+    branches: ['validation/tend-0.1.3']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Release infrastructure checks
+        shell: pwsh
+        run: python .github/test-release.py
+      - name: Compile
+        shell: powershell
+        run: .\build.ps1
+      - name: Updater checks
+        shell: powershell
+        run: .\test-updater.ps1
+      - name: Timer, rendering and preference checks
+        shell: powershell
+        run: .\test-timer.ps1

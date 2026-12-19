@@ -17,15 +17,30 @@ sealed class ArtPalette {
     internal static ArtPalette Earth {get{return new ArtPalette(Color.Empty,Color.Empty,Color.Empty,Color.Empty,Color.Empty,Color.Empty);}}
 }
 static class FocusArtwork {
-    internal static readonly string[] Styles={"Off","Vines","Crystals"};
+    internal static readonly string[] Styles={"Off","Wild Canopy","Crystals"};
     internal const int Steps=1000;
     [DllImport("user32.dll",SetLastError=true)] static extern bool SystemParametersInfo(uint action,uint param,[MarshalAs(UnmanagedType.Bool)] out bool enabled,uint flags);
     internal static bool MotionAllowed(){
         if(SystemInformation.HighContrast)return false;
         try {bool enabled;return SystemParametersInfo(0x1042,0,out enabled,0)&&enabled;}catch{return false;}
     }
-    internal static string Normalize(string style){return style=="Vines"||style=="Crystals"?style:"Off";}
+    internal static string Normalize(string style){return style=="Wild Canopy"?"Vines":style=="Vines"||style=="Crystals"?style:"Off";}
     internal static int Level(TimerEngine timer,string style,bool motion){return !motion||Normalize(style)=="Off"?0:(int)Math.Ceiling(timer.FocusRemainingFraction*Steps);}
+    internal const long GrowthMillis=1500;
+    internal static string DisplayStyle(string style){return Normalize(style)=="Vines"?"Wild Canopy":Normalize(style);}
+    internal static bool IsGrowing(TimerEngine timer,string style,bool motion){
+        return motion&&Normalize(style)=="Vines"&&timer.Phase==Phase.Focus&&timer.State==TimerState.Running&&timer.FocusElapsedMillis<GrowthMillis;
+    }
+    internal static int VisualLevel(TimerEngine timer,string style,bool motion){
+        int level=Level(timer,style,motion);
+        if(level==0||Normalize(style)!="Vines")return level;
+        long elapsed=timer.FocusElapsedMillis,total=timer.FocusDurationMillis;
+        if(elapsed<GrowthMillis){
+            double t=elapsed/(double)GrowthMillis;
+            return (int)Math.Round(Steps*t*t*(3-2*t));
+        }
+        return (int)Math.Ceiling(Steps*Math.Max(0,Math.Min(1,(total-elapsed)/(double)Math.Max(1,total-GrowthMillis))));
+    }
     internal static void Paint(Graphics g,Rectangle canvas,Rectangle protectedPane,string style,int level,ArtPalette colors){
         if(level<=0||Normalize(style)=="Off"||canvas.Width<=0||canvas.Height<=0)return;
         colors=colors??ArtPalette.Earth;
@@ -34,8 +49,9 @@ static class FocusArtwork {
             g.SetClip(canvas,CombineMode.Intersect);
             using(var exclusion=TendStyle.Rounded(protectedPane,12))using(var region=new Region(exclusion))g.ExcludeClip(region);
             g.SmoothingMode=SmoothingMode.AntiAlias;
-            // Broad, muted flat backdrop, then layered deterministic botanical/fractured silhouettes.
             double amount=Math.Min(Steps,level)/(double)Steps;
+            if(Normalize(style)=="Vines"){WildCanopy.Paint(g,canvas,amount,colors);return;}
+            // Preserve the existing crystal renderer unchanged pending approved crystal visual refinement.
             int reach=(int)Math.Ceiling(Math.Min(canvas.Width,canvas.Height)*.5*amount);
             using(var wash=new SolidBrush(TendStyle.Mix(colors.Ground,colors.Stem,.46))){
                 g.FillRectangle(wash,canvas.Left,canvas.Top,canvas.Width,reach);
@@ -59,26 +75,10 @@ static class FocusArtwork {
                     if(cx<canvas.Width/2)angle=-angle;
                     if(cy>canvas.Height/2)angle+=180;
                     g.RotateTransform(angle);g.ScaleTransform(scale,scale);
-                    if(style=="Vines")Vine(g,length,variant,colors);else Crystal(g,length,variant,colors);
+                    Crystal(g,length,variant,colors);
                 }finally{g.Restore(item);}
             }
         }finally{g.Restore(saved);}
-    }
-    static void Vine(Graphics g,float length,int variant,ArtPalette c){
-        using(var stem=new Pen(c.Stem,2.6f)){stem.StartCap=stem.EndCap=LineCap.Round;
-            g.DrawBezier(stem,-5,length*.52f,-15,1,9,-length*.21f,2,-length*.54f);
-        }
-        for(int i=0;i<4;i++){
-            float at=length*.30f-i*length*.20f;
-            float side=((i+variant)%2==0)?-1:1;
-            float w=8+(i%2)*3,h=10+(variant%2)*3;
-            using(var p=new GraphicsPath()){
-                p.AddBezier(0,at,side*w,at+3,side*(w+6),at-h,side*(w+6),at-h-4);
-                p.AddBezier(side*(w+6),at-h-4,side*w,at-h-6,side*2,at-h-3,0,at);p.CloseFigure();
-                using(var b=new SolidBrush(i==3?c.Highlight:(i%2==0?c.Leaf:c.Facet)))g.FillPath(b,p);
-                using(var vein=new Pen(c.Stem,.9f))g.DrawLine(vein,0,at,side*(w+3),at-h);
-            }
-        }
     }
     static void Crystal(Graphics g,float length,int variant,ArtPalette c){
         float w=7+variant*2,h=length*.54f;

@@ -20,6 +20,8 @@ sealed class TimerEngine {
         FocusMinutes=focus;BreakMinutes=rest;
         if(State==TimerState.Idle && !Completed.HasValue)remaining=Duration;
     }
+    public long FocusDurationMillis {get{return Phase==Phase.Focus&&State!=TimerState.Idle?activeDuration:0;}}
+    public long FocusElapsedMillis {get{return Math.Max(0,FocusDurationMillis-Remaining);}}
     public double FocusRemainingFraction {get{return Phase==Phase.Focus && State!=TimerState.Idle && activeDuration>0?Math.Max(0,Math.Min(1,Remaining/(double)activeDuration)):0;}}
     public long Remaining {get{return State==TimerState.Running?Math.Max(0,deadline-now()):remaining;}}
     public bool Tick() {
