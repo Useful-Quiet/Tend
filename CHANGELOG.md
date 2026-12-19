@@ -1,8 +1,8 @@
 # Changelog
-## 0.1.3 — candidate (2026-12-18 Central)
+## 0.1.3 — 2026-12-18 (Central)
 - Refined Vines into owner-approved Wild Canopy: nineteen perimeter origins, organic branching paths, realistic broad veined leaf geometry, rapid eased growth and actual timer-driven recession; palette-ready cached artwork.
 - Preserve previous candidate's countdown pane, centered editable task title, Crystals option and existing preferences. Crystal redesign deferred.
-- Isolated validation and [candidate run 50421526704](https://github.com/Useful-Quiet/Tend/actions/runs/50421526704) passed 338 automated checks; package and tag verified. Owner reported installed validation passed on 2026-12-18 Central; publication authorization pending. Not published.
+- Isolated validation and [candidate run 50421526704](https://github.com/Useful-Quiet/Tend/actions/runs/50421526704) passed 338 automated checks; package and tag verified. Owner reported installed validation passed on 2026-12-18 Central; explicit publication approval received. [Promotion run 50422760236](https://github.com/Useful-Quiet/Tend/actions/runs/50422760236) succeeded; exact accepted ZIP published with verified digest and unchanged tag. [Stable release](https://github.com/Useful-Quiet/Tend/releases/tag/v0.1.3). Real automatic update 0.1.1 → 0.1.3 pending owner validation. Unsigned.
 
 ## 0.1.2 — candidate (2026-12-18 Central)
 - Focus-only optional original Vines and Crystals with actual timer-driven recession; Off default, reduced-motion support, palette-ready semantic paint roles.

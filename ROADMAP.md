@@ -1,7 +1,7 @@
 # Tend roadmap
 
 ## In development
-- **0.1.3 — Wild Canopy botanical refinement.** Owner approved refined prototype and sequential implementation; [scope](docs/scope/0.1.3.md). Owner confirmed installed validation passed on 2026-12-18 Central; explicit publication authorization received; promotion in progress. Carry forward 0.1.2 candidate functionality; #2/#3/#5 remain open. 0.1.2 superseded for acceptance planning, tag/artifact preserved.
+- **0.1.3 — Wild Canopy botanical refinement.** Owner approved refined prototype and sequential implementation; [scope](docs/scope/0.1.3.md). Owner confirmed installed validation passed on 2026-12-18 Central; exact artifact published and independently verified; awaiting real 0.1.1 → 0.1.3 automatic upgrade validation. Carry forward 0.1.2 candidate functionality; #2/#3/#5 remain open. 0.1.2 superseded for acceptance planning, tag/artifact preserved.
 
 ## Up next
 None approved.
