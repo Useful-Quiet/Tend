@@ -7,7 +7,7 @@ None.
 None approved.
 
 ## Planned
-- **Crystal animation refinement.** [Issue #6](https://github.com/Useful-Quiet/Tend/issues/6). Owner requested three visual prototypes after 0.1.3 closure; choose direction and explicitly approve scope/acceptance before production implementation. Existing Crystals option retained.
+- **Crystal animation refinement.** [Issue #6](https://github.com/Useful-Quiet/Tend/issues/6). Owner selected Mineral Bloom visual direction. [Proposed 0.1.4 scope and acceptance](docs/scope/0.1.4-proposed.md); explicit production approval required. Existing Crystals option retained until approved implementation.
 
 ## Backlog
 None recorded.

@@ -7,9 +7,9 @@
   "installed_version": "0.1.3",
   "installed_evidence": "2026-12-18 Central: owner confirmed installed 0.1.3 validation passed and actual automatic upgrade from 0.1.1 → 0.1.3, settings and widget placement retained, and subsequent latest-version check.",
   "published_version": "0.1.3",
-  "objective": "Crystal animation visual prototyping and direction selection",
-  "next_action": "Present three standalone crystal visual prototypes; obtain direction and explicit scope/acceptance approval before production changes",
-  "owner_action": "Review crystal animation prototypes and select direction; subsequent production scope approval required",
+  "objective": "Proposed 0.1.4 Mineral Bloom crystal refinement",
+  "next_action": "Owner selected Mineral Bloom; obtain explicit scope and acceptance approval before production implementation",
+  "owner_action": "Approve or revise proposed 0.1.4 scope and acceptance criteria",
   "candidate_run_id": null,
   "proposed": true,
   "approved_scope": null
