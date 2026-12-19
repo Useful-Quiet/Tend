@@ -1,13 +1,13 @@
 # Tend roadmap
 
 ## In development
-None.
+- **0.1.4 — Mineral Bloom crystal refinement.** Owner selected final mixed-earth visual prototype and explicitly approved scope/acceptance 2026-12-18 Central. [Scope](docs/scope/0.1.4.md), [issue #6](https://github.com/Useful-Quiet/Tend/issues/6).
 
 ## Up next
 None approved.
 
 ## Planned
-- **Crystal animation refinement.** [Issue #6](https://github.com/Useful-Quiet/Tend/issues/6). Owner selected Mineral Bloom visual direction. [Proposed 0.1.4 scope and acceptance](docs/scope/0.1.4-proposed.md); explicit production approval required. Existing Crystals option retained until approved implementation.
+None.
 
 ## Backlog
 None recorded.
