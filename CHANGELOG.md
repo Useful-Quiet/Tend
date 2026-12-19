@@ -2,7 +2,7 @@
 ## 0.1.3 — candidate (2026-12-18 Central)
 - Refined Vines into owner-approved Wild Canopy: nineteen perimeter origins, organic branching paths, realistic broad veined leaf geometry, rapid eased growth and actual timer-driven recession; palette-ready cached artwork.
 - Preserve previous candidate's countdown pane, centered editable task title, Crystals option and existing preferences. Crystal redesign deferred.
-- Isolated validation and [candidate run 50421526704](https://github.com/Useful-Quiet/Tend/actions/runs/50421526704) passed 338 automated checks; package and tag verified. Installed acceptance and publication approval pending; not published.
+- Isolated validation and [candidate run 50421526704](https://github.com/Useful-Quiet/Tend/actions/runs/50421526704) passed 338 automated checks; package and tag verified. Owner reported installed validation passed on 2026-12-18 Central; publication authorization pending. Not published.
 
 ## 0.1.2 — candidate (2026-12-18 Central)
 - Focus-only optional original Vines and Crystals with actual timer-driven recession; Off default, reduced-motion support, palette-ready semantic paint roles.
