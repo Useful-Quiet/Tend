@@ -1,7 +1,7 @@
 # Tend roadmap
 
-## Awaiting installed acceptance
-- **0.1.4 — Mineral Bloom crystal refinement.** Owner approved scope; verified candidate 0.1.4 awaits installed acceptance and separate publication approval. [Run 50424364627](https://github.com/Useful-Quiet/Tend/actions/runs/50424364627). [Scope](docs/scope/0.1.4.md), [issue #6](https://github.com/Useful-Quiet/Tend/issues/6).
+## Publication in progress
+- **0.1.4 — Mineral Bloom crystal refinement.** Owner approved scope; verified candidate 0.1.4 passed installed acceptance and received explicit publication approval. [Run 50424364627](https://github.com/Useful-Quiet/Tend/actions/runs/50424364627). [Scope](docs/scope/0.1.4.md), [issue #6](https://github.com/Useful-Quiet/Tend/issues/6).
 
 ## Up next
 None approved.

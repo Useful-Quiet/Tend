@@ -1,13 +1,13 @@
 {
-  "version": "0.1.3",
-  "source_sha": "f1353d95de1a94fc74c0b9a195a52f29f6eac0d0",
-  "run_id": 50421526704,
-  "artifact_id": 17281572374,
-  "artifact_digest": "sha256:007587d3cbd6ccca991bac99a17555f008a90d23164e4b36a03bf8cc28e9e57e",
-  "package_digest": "sha256:77648de630a4d31601af1081e3ded26345793670cd1e210fda11f9664f77ac50",
+  "version": "0.1.4",
+  "source_sha": "48358b843108930673bc8745f1b5e8b6f8077ffb",
+  "run_id": 50424364627,
+  "artifact_id": 17283041605,
+  "artifact_digest": "sha256:e19d0bb6fbe8109890d93b9ab59e75c1830cf7023612a0a7f9e1b7962130a877",
+  "package_digest": "sha256:5a9232e67d3240cc0909217a25678a9fbe45e8605db17eb1373c1cde0778dda4",
   "repository_id": 1500259609,
   "workflow_id": 457551866,
   "accepted": true,
-  "accepted_by": "David Lee — 2026-12-18 Central; installed validation passed and explicit publication approval",
-  "notes": "## Wild Canopy and timer visual refinement\n- Wild Canopy: curved, branching botanical growth from nineteen perimeter origins, original veined leaves and timer-synchronized growth/recession.\n- Optional animation settings, reduced-motion behavior, palette-ready rendering, Tempo-inspired countdown pane and centered editable task title.\n- Existing Crystals option remains available; redesign planned separately.\n\n338 automated checks passed; owner confirmed installed validation and explicitly authorized publication. Unsigned executable; Windows may display a security warning. Real automatic upgrade from the previous stable 0.1.1 requires post-publication validation."
+  "accepted_by": "David Lee — 2026-12-18 Central; installed checks passed and explicit publication approval",
+  "notes": "## Mineral Bloom\n- Refined Crystals into Mineral Bloom: seventeen inward-reaching, faceted crystal colonies with varied proportions, branching and mixed Useful Quiet earth tones.\n- Timer-synchronized rapid growth and proportional recession, protected countdown pane, reduced-motion behavior and legacy Crystals preference preserved. Wild Canopy and Off unchanged.\n\n352 automated checks passed; owner confirmed all installed checks passed and explicitly authorized publication. Unsigned executable; Windows may display a security warning. Real 0.1.3 → 0.1.4 automatic upgrade remains to be validated."
 }

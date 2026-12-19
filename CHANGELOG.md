@@ -2,7 +2,7 @@
 ## 0.1.4 — candidate (2026-12-18 Central)
 - Refined Crystals into Mineral Bloom: seventeen perimeter colonies, inward-reaching faceted prisms, varied proportions and mixed Useful Quiet earth colors. Rapid timer-synchronized growth and recession, countdown exclusion, bounded generated sprite cache.
 - Preserve Wild Canopy, Off, stored Crystals preference, widget layout, reduced motion and existing installation/update behavior.
-- Isolated Windows validation passed ([run 50424267314](https://github.com/Useful-Quiet/Tend/actions/runs/50424267314)); candidate run [50424364627](https://github.com/Useful-Quiet/Tend/actions/runs/50424364627) passed 352 automated checks, verified package and exact tag. Awaiting installed acceptance and separate publication approval. Not published.
+- Isolated Windows validation passed ([run 50424267314](https://github.com/Useful-Quiet/Tend/actions/runs/50424267314)); candidate run [50424364627](https://github.com/Useful-Quiet/Tend/actions/runs/50424364627) passed 352 automated checks, verified package and exact tag. Owner confirmed all installed checks passed and explicitly approved publication. Exact-artifact publication pending.
 
 ## 0.1.3 — 2026-12-18 (Central)
 - Refined Vines into owner-approved Wild Canopy: nineteen perimeter origins, organic branching paths, realistic broad veined leaf geometry, rapid eased growth and actual timer-driven recession; palette-ready cached artwork.
