@@ -1,13 +1,13 @@
 # Tend roadmap
 
 ## In development
-- **0.1.2 — Focus progress animations, palette-ready artwork and Tempo-style pane/title.** Issues #2, #3, #5. Owner approved scope and acceptance 2026-12-18 Central; [scope](docs/scope/0.1.2.md).
+- **0.1.3 — Wild Canopy botanical refinement.** Owner approved refined prototype and sequential implementation; [scope](docs/scope/0.1.3.md). Carry forward 0.1.2 candidate functionality; #2/#3/#5 remain open. 0.1.2 superseded for acceptance planning, tag/artifact preserved.
 
 ## Up next
 None approved.
 
 ## Planned
-None.
+- **Crystal animation refinement.** After installed Wild Canopy validation, prototype and select crystal visual direction; new scope/acceptance approval required. Existing Crystals option retained.
 
 ## Backlog
 None recorded.
