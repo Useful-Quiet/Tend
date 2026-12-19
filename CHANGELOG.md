@@ -1,4 +1,9 @@
 # Changelog
+## 0.1.3 — candidate (2026-12-18 Central)
+- Refined Vines into owner-approved Wild Canopy: nineteen perimeter origins, organic branching paths, realistic broad veined leaf geometry, rapid eased growth and actual timer-driven recession; palette-ready cached artwork.
+- Preserve previous candidate's countdown pane, centered editable task title, Crystals option and existing preferences. Crystal redesign deferred.
+- Isolated Windows CI passed 338 automated checks. Candidate and installed acceptance pending; not published.
+
 ## 0.1.2 — candidate (2026-12-18 Central)
 - Focus-only optional original Vines and Crystals with actual timer-driven recession; Off default, reduced-motion support, palette-ready semantic paint roles.
 - Tempo-inspired countdown pane and centered editable task heading; local settings retained.

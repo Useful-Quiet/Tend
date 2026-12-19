@@ -3,8 +3,8 @@ A standalone Windows 11 focus and break timer widget by Useful Quiet.
 
 - 25-minute Focus and 5-minute Break defaults; configure 1–180 minutes.
 - Start, pause, resume or reset; start the next phase explicitly.
-- Optional centered task title (click or tab to edit), rounded countdown pane, optional Vines/Crystals focus artwork (Settings; Off by default and suppressed with Windows reduced motion).
-- quiet opt-in notifications and startup.
+- Optional centered task title (click or tab to edit), rounded countdown pane, optional Wild Canopy/Crystals focus artwork (Settings; Off by default and suppressed with Windows reduced motion).
+- Quiet opt-in notifications and startup.
 - Local preferences; no account, telemetry or cloud synchronization.
 - Hide/show from the system tray; use Quit to end a session.
 

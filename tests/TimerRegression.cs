@@ -82,6 +82,34 @@ static class TimerRegression {
     }
    }
    using(var vines=ArtBitmap("Vines",1000,null))using(var crystals=ArtBitmap("Crystals",1000,null))Check(!Equal(vines,crystals),"distinct artwork");
+   // Wild Canopy visual progress uses the same session clock; intro is rapid but not replayed.
+   long vc=0;var canopy=new TimerEngine(()=>vc,1,1);canopy.Start();
+   Check(FocusArtwork.VisualLevel(canopy,"Vines",true)==0&&FocusArtwork.IsGrowing(canopy,"Vines",true),"intro starts clear");
+   vc=750;Check(FocusArtwork.VisualLevel(canopy,"Vines",true)==500,"intro eased midpoint");
+   canopy.Pause();vc+=5000;Check(FocusArtwork.VisualLevel(canopy,"Vines",true)==500&&!FocusArtwork.IsGrowing(canopy,"Vines",true),"intro pause frozen");
+   canopy.Start();vc+=750;Check(FocusArtwork.VisualLevel(canopy,"Vines",true)==1000&&!FocusArtwork.IsGrowing(canopy,"Vines",true),"intro full without replay");
+   vc+=29250;Check(FocusArtwork.VisualLevel(canopy,"Vines",true)==500,"proportional recession");
+   canopy.Pause();vc+=100000;Check(FocusArtwork.VisualLevel(canopy,"Vines",true)==500,"paused recession");
+   canopy.Start();vc+=29250;Check(canopy.Tick()&&FocusArtwork.VisualLevel(canopy,"Vines",true)==0,"zero clears");
+   canopy.Select(Phase.Focus);canopy.Start();vc+=1000;Check(FocusArtwork.VisualLevel(canopy,"Vines",false)==0&&!FocusArtwork.IsGrowing(canopy,"Vines",false),"reduced motion suppresses intro");
+   canopy.Reset();Check(FocusArtwork.VisualLevel(canopy,"Vines",true)==0,"reset clear");
+   Check(FocusArtwork.Normalize("Wild Canopy")=="Vines"&&FocusArtwork.DisplayStyle("Vines")=="Wild Canopy","legacy preference identity");
+   Check(WildCanopy.OriginCount==19,"all nineteen perimeter origins");
+   using(var full=ArtBitmap("Vines",1000,null)){
+    int top=0,bottom=0,left=0,right=0,protectedPixels=0;
+    for(int y=0;y<full.Height;y++)for(int x=0;x<full.Width;x++)if(full.GetPixel(x,y).ToArgb()!=TendStyle.Panel.ToArgb()){
+     if(y<12)top++;if(y>=full.Height-12)bottom++;if(x<12)left++;if(x>=full.Width-12)right++;
+     if(Rectangle.Inflate(TendStyle.CountdownPane,-12,-12).Contains(x,y))protectedPixels++;
+    }
+    Check(top>0&&bottom>0&&left>0&&right>0,"coverage all four sides");
+    Check(protectedPixels==0,"entire protected countdown interior clear");
+   }
+   // Exercise vector geometry and bounded texture cache at representative scale.
+   using(var large=new Bitmap(640,600))using(var g=Graphics.FromImage(large)){
+    g.Clear(TendStyle.Panel);g.ScaleTransform(2,2);
+    FocusArtwork.Paint(g,new Rectangle(Point.Empty,TendStyle.WidgetSize),TendStyle.CountdownPane,"Vines",1000,ArtPalette.Earth);
+    Check(large.GetPixel(320,300).ToArgb()==TendStyle.Panel.ToArgb(),"scaled protected pane");
+   }
    Console.WriteLine("Passed "+count+" timer/preferences/display/style checks.");return 0;
   }catch(Exception e){Console.Error.WriteLine(e);return 1;}finally{if(Directory.Exists(dir))Directory.Delete(dir,true);}
  }

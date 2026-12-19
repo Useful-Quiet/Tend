@@ -11,8 +11,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Tend")]
 [assembly: AssemblyCompany("Useful Quiet")]
 [assembly: AssemblyProduct("Tend")]
-[assembly: AssemblyVersion("0.1.2.0")]
-[assembly: AssemblyFileVersion("0.1.2.0")]
+[assembly: AssemblyVersion("0.1.3.0")]
+[assembly: AssemblyFileVersion("0.1.3.0")]
 
 static class Program {
     [DllImport("kernel32.dll")] internal static extern ulong GetTickCount64();
@@ -77,6 +77,7 @@ sealed class TendContext:ApplicationContext {
         if(quitting)return;
         if(engine.Tick()&&prefs.Notify)tray.Notify(engine.Completed.Value);
         widget.Render(engine);
+        int interval=widget.FastArtwork?33:125;if(tick.Interval!=interval)tick.Interval=interval;
         if(dirty)Save();
     }
     public void Select(Phase phase){Refresh();engine.Select(phase);Refresh();}
