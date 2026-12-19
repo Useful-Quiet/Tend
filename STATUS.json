@@ -2,14 +2,14 @@
   "schema_version": 1,
   "app": "Tend",
   "recorded_date": "2026-12-18",
-  "stage": "publishing",
+  "stage": "published_pending_validation",
   "active_version": "0.1.4",
   "installed_version": "0.1.4",
   "installed_evidence": "2026-12-18 Central: David Lee confirmed “0.1.4 has passed all checks. Approved for publication.” Installed acceptance and explicit publication authorization for the exact candidate are recorded.",
-  "published_version": "0.1.3",
+  "published_version": "0.1.4",
   "objective": "Mineral Bloom crystal refinement",
-  "next_action": "Promote verified exact candidate, verify publication, then request real automatic-update validation",
-  "owner_action": null,
+  "next_action": "Validate actual automatic update from stable 0.1.3 to 0.1.4, retained preferences/placement, and subsequent latest-version check; then close cycle",
+  "owner_action": "Confirm actual 0.1.3 → 0.1.4 automatic update and retention/latest check",
   "candidate_run_id": 50424364627,
   "proposed": false,
   "approved_scope": {
@@ -28,5 +28,12 @@
     "outer_sha256": "e19d0bb6fbe8109890d93b9ab59e75c1830cf7023612a0a7f9e1b7962130a877",
     "inner_sha256": "5a9232e67d3240cc0909217a25678a9fbe45e8605db17eb1373c1cde0778dda4",
     "run_id": 50424364627
+  },
+  "publication": {
+    "run_id": 50424844063,
+    "release_id": 488669906,
+    "asset_id": 903878464,
+    "asset_sha256": "5a9232e67d3240cc0909217a25678a9fbe45e8605db17eb1373c1cde0778dda4",
+    "source_sha": "48358b843108930673bc8745f1b5e8b6f8077ffb"
   }
 }
